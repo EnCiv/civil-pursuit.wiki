@@ -5,7 +5,16 @@ Or, data in the shared object may be set by the server, especially on first load
 
 ```js
 shared: {
-    pointList:  // the list of point Objects for the user to operate on, including the one they may have created.
+    pointList: [ // the list of point Objects for the user to operate on, including the one they may have created.
+            {   _id: ""
+                subject: ""
+                description: ""
+                demInfo: {}
+                groupedPoints: []
+            }
+        ]
+   
+
     groupedPointList: // the list of point Object, with groupedPoints added. Some points of pointList will be in this list, other points will be in groupedPoints of these points. 
     rankedPointList
     whys: {
