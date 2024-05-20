@@ -11,6 +11,7 @@ shared: {
                 description: ""
                 demInfo: {}
                 groupedPoints: []
+                parentId: "" // the mongoObj Id in string representation of the pointObj this relates to
             }
         ]
    
