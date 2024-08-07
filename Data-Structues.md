@@ -8,12 +8,12 @@ shared: {
     demInfo: {}, // the data the user entered- format depends on the jsonforms schema
     answerDoc: {}, // the user's answer
     pointDocs: [ // the list of point Objects for the user to operate on, may include the one they may have created.
-            {   _id: ""
-                subject: ""
-                description: ""
-                demInfo: {}
-                groupedPoints: []
-                parentId: "" // the mongoObj Id in string representation of the pointObj this relates to
+            {   _id: "",
+                subject: "",
+                description: "",
+                demInfo: {},
+                groupedPoints: [],
+                parentId: "", // the mongoObj Id in string representation of the pointObj this relates to
             }
         ],
     groupedPointDocs: [], // the list of pointDoc, with groupedPoints added. Some points of pointDocs will be in this list, other points will be in groupedPoints of these points.
@@ -23,7 +23,7 @@ shared: {
         least: [pointDoc, ... ],
     },
     shownWhyPointDocs: { most: [], least:[]},
-    whyRankings: {most: [doc,...], least: [doc,...]}},
+    whyRankings: {most: [], least: []},
     postRankings: [],
 }
 ```
