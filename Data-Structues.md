@@ -5,7 +5,9 @@ Or, data in the shared object may be set by the server, especially on first load
 
 ```js
 shared: {
-    pointList: [ // the list of point Objects for the user to operate on, including the one they may have created.
+    demInfo: {}, // the data the user entered- format depends on the jsonforms schema
+    answerDoc: {}, // the user's answer
+    pointDocs: [ // the list of point Objects for the user to operate on, may include the one they may have created.
             {   _id: ""
                 subject: ""
                 description: ""
@@ -14,16 +16,21 @@ shared: {
                 parentId: "" // the mongoObj Id in string representation of the pointObj this relates to
             }
         ]
-   
+    groupedPointList: // the list of pointDoc, with groupedPoints added. Some points of pointList will be in this list, other points will be in groupedPoints of these points. 
+    preRankDocs: {
+        most: [doc,...], least: [doc,...]} 
 
-    groupedPointList: // the list of point Object, with groupedPoints added. Some points of pointList will be in this list, other points will be in groupedPoints of these points. 
-    rankedPointList
-    whys: {
-        most
-        least
+    postRankedDocs:
+        most: [doc,...], least: [doc,...]} 
+
+    rankedPointList: {
+    myWhys: {
+        most: [pointDoc, ... ]
+        least: [pointDoc, ... ]
     }
-    rankings: {
-        most:
+    shownWhas: { most: [], least: []},
+    whyRankings: {
+        most: 
         least:
     }
 }
