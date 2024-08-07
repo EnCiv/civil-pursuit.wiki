@@ -15,23 +15,15 @@ shared: {
                 groupedPoints: []
                 parentId: "" // the mongoObj Id in string representation of the pointObj this relates to
             }
-        ]
-    groupedPointList: // the list of pointDoc, with groupedPoints added. Some points of pointList will be in this list, other points will be in groupedPoints of these points. 
-    preRankDocs: {
-        most: [doc,...], least: [doc,...]} 
-
-    postRankedDocs:
-        most: [doc,...], least: [doc,...]} 
-
-    rankedPointList: {
+        ],
+    groupedPointDocs: [], // the list of pointDoc, with groupedPoints added. Some points of pointDocs will be in this list, other points will be in groupedPoints of these points.
+    preRankings: [],
     myWhys: {
-        most: [pointDoc, ... ]
-        least: [pointDoc, ... ]
-    }
-    shownWhas: { most: [], least: []},
-    whyRankings: {
-        most: 
-        least:
-    }
+        most: [pointDoc, ... ], // one of these will be the one the users created in the answer step
+        least: [pointDoc, ... ],
+    },
+    shownWhyPointDocs: { most: [], least:[]},
+    whyRankings: {most: [doc,...], least: [doc,...]}},
+    postRankings: [],
 }
 ```
