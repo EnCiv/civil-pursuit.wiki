@@ -27,6 +27,7 @@ One recourse would be to prevent users from changing their initial statement, bu
 ```js
 round: 1, // the round number (starting with 1) that the user is on.
 completed: false, // if completed is true, the shared data can be view but not changed. Applies to this round, not others.
+upsert: ()={}, // the function to call to add/change things in shared
 shared: {
     demInfo: {}, // the data the user entered in the MoreDetails component- format depends on the jsonforms schema
     answerDoc: {}, // the user's answer
