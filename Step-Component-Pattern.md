@@ -8,15 +8,16 @@ export default function ComponentStep(props){
   const {data, upsert}=useContext(DeliberationContext)
   // fetch data from the server and upsert it into the context if/when it arrives
   // before a response from the server the component should return null and not render anything
-  useEffect(()=>{ window.socket.emit('fetch-api-handle',p1 ,p2, ..., (results)=>upsert(results))
+  useEffect(()=>{ window.socket.emit('fetch-api-handle',p1 ,p2, ..., results=>upsert(results)),[])
   function handleOnDone({valid, value, delta}){ // uses upsert, calles socket-apis  ...}
   // adding a new prop to onDone called delta.  This is what the user had changed, either the rank or point, were as value would be all the things in a list.
   // the render function should add a delta prop, this should be just the chanaged point or rank or whatever. 
   // The handleOndone should have code to upsert the delta into the database through an api, and into the context. 
-  return <ComponentRender {...deriver(data, local), onDone: handleOnDone, ...props} />
+  return <Component {...deriver(data, local), onDone: handleOnDone, ...props} />
 }
 export function Component(props){
-// this is the render function, mostly what's there now  
+// this is the render function, mostly what's there now
+// props of the old component will need to change to match the new props define in the spread sheet - that are the output of the deriver
 // stories should test this function
 // it important to differentiate between props that are empty and props that are undefined.  Undefined means we are waiting for the database query, so the component should not reender anything.  empty, like {} or [] means the user hasen't made any entries yet. If there are undefined props, return null - don't render anything for now.
 }
@@ -48,7 +49,7 @@ create jest tests for the deriver
 2.  update args to match the updated props of the Component
 
 `stories/component-step.stories.js`:
-1. imports and test ComponentStep
+1. import and test ComponentStep
 2. use the DeliberationContext decorator from comomon.js
 3. create mock api calls for the fetch api and action apis.  See https://github.com/EnCiv/enciv-home/blob/0d5617973d1cd5c7d9f2b9d7cd5eb959c7bcaccd/stories/frequently-asked-questions.stories.js for how to mock window.socket.emit
 4. create tests for 
