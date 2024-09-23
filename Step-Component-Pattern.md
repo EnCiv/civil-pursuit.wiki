@@ -33,7 +33,7 @@ export function deriver(data){
 
 `app/components/steps/__tests__/component.js`:
 ```JS
-  import {deriver} from '../component/deriver'
+  import {deriver} from '../componen.js'
   ...
 ```
 create jest tests for the deriver
