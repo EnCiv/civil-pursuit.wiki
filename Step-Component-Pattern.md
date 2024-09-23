@@ -2,7 +2,7 @@ the new step components should be created in app/components/steps and remove the
 
 where 'component' is the name of the step like answer.js and Component is like Answer
 
-`app/components/step/component.js`:
+`app/components/steps/component.js`:
 ```JS
 export default function ComponentStep(props){
   const {data, upsert}=useContext(DeliberationContext)
